@@ -20,6 +20,7 @@ router.post('/notes', (req, res) => {
 
   const { title = '', body = '' } = req.body || {};
   if (!title.trim()) return res.status(400).send('A note needs a title.');
+  // Keep titles within 120 characters to protect the notes layout; validate at the route boundary before saving.
   if (title.length > 120) return res.status(400).send('A note title cannot exceed 120 characters.');
 
   req.app.locals.db
